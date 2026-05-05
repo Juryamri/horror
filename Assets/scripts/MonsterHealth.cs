@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 public class MonsterHealth : MonoBehaviour
 {
-    public int hitsToDie = 10;
+    public int hitsToDie = 5;
     private int currentHits = 0;
 
     public GameObject deathEffect;
@@ -18,7 +18,7 @@ public class MonsterHealth : MonoBehaviour
 
         currentHits += damage;
 
-        Debug.Log("Monster hit: " + currentHits + " / " + hitsToDie);
+        Debug.Log("Monster HP: " + currentHits + " / " + hitsToDie);
 
         if (currentHits >= hitsToDie)
         {
@@ -30,6 +30,8 @@ public class MonsterHealth : MonoBehaviour
     {
         isDead = true;
 
+        Debug.Log("Monster died!");
+
         if (deathSound != null)
             deathSound.Play();
 
@@ -39,6 +41,10 @@ public class MonsterHealth : MonoBehaviour
         NavMeshAgent agent = GetComponent<NavMeshAgent>();
         if (agent != null)
             agent.enabled = false;
+
+        MonsterAI ai = GetComponent<MonsterAI>();
+        if (ai != null)
+            ai.enabled = false;
 
         Collider col = GetComponent<Collider>();
         if (col != null)
