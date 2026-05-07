@@ -4410,6 +4410,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b971c24c0e2b78b46bae6bf4311020f7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1088666892}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b971c24c0e2b78b46bae6bf4311020f7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1088666896}
   m_SourcePrefab: {fileID: 100100000, guid: b971c24c0e2b78b46bae6bf4311020f7, type: 3}
 --- !u!1 &599390677 stripped
 GameObject:
@@ -10256,7 +10259,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1088666888}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8c57981e30e1494cbf7048149e9bcfd, type: 3}
   m_Name: 
@@ -10264,6 +10267,19 @@ MonoBehaviour:
   hitsToDie: 5
   deathEffect: {fileID: 0}
   deathSound: {fileID: 1105156654}
+--- !u!114 &1088666896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088666888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a856c2ef0c21637408c8eb812627bde6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MOHEALTH
+  health: 100
 --- !u!1 &1089837558 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7669880245677905528, guid: 2690c7d4e8e08e048aee09d80b803a16, type: 3}
