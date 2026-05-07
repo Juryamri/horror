@@ -9,13 +9,13 @@ public class MonsterAI : MonoBehaviour
     public float normalSpeed = 3.5f;
     public float rageSpeed = 8f;
 
-    public float chaseDistance = 10f; 
-    public float stopChaseDistance = 15f; 
+    public float chaseDistance = 10f;
+    public float stopChaseDistance = 15f;
 
-    public float wanderRadius = 15f; 
-    public float changePointAfter = 5f; 
+    public float wanderRadius = 15f;
+    public float changePointAfter = 5f;
 
-    public float stuckCheckTime = 2f;
+    public float stuckCheckTime = 3f;
     public float stuckDistance = 0.2f;
 
     public AudioSource screamAudio;
@@ -32,7 +32,9 @@ public class MonsterAI : MonoBehaviour
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
 
-        agent.speed = normalSpeed;
+        if (agent != null)
+            agent.speed = normalSpeed;
+
         lastPosition = transform.position;
 
         ChooseRandomPlace();
@@ -45,13 +47,11 @@ public class MonsterAI : MonoBehaviour
 
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
-        // إذا اللاعب دخل منطقة الكشف
         if (distanceToPlayer <= chaseDistance)
         {
             isChasing = true;
         }
 
-        // إذا اللاعب بعد كثير، الوحش يوقف مطاردة ويرجع يدور
         if (distanceToPlayer >= stopChaseDistance)
         {
             isChasing = false;
@@ -70,7 +70,10 @@ public class MonsterAI : MonoBehaviour
 
     void ChasePlayer()
     {
-        agent.SetDestination(player.position);
+        if (agent.enabled)
+        {
+            agent.SetDestination(player.position);
+        }
     }
 
     void Wander()
@@ -95,6 +98,9 @@ public class MonsterAI : MonoBehaviour
 
     void ChooseRandomPlace()
     {
+        if (agent == null || !agent.enabled)
+            return;
+
         wanderTimer = 0f;
 
         for (int i = 0; i < 20; i++)
@@ -120,7 +126,7 @@ public class MonsterAI : MonoBehaviour
         {
             float movedDistance = Vector3.Distance(transform.position, lastPosition);
 
-            if (movedDistance < stuckDistance)
+            if (movedDistance < stuckDistance && !isChasing)
             {
                 ChooseRandomPlace();
             }
@@ -133,7 +139,9 @@ public class MonsterAI : MonoBehaviour
     public void StartRage()
     {
         isRage = true;
-        agent.speed = rageSpeed;
+
+        if (agent != null)
+            agent.speed = rageSpeed;
 
         if (screamAudio != null)
             screamAudio.Play();
@@ -142,15 +150,14 @@ public class MonsterAI : MonoBehaviour
     public void StopRage()
     {
         isRage = false;
-        agent.speed = normalSpeed;
+
+        if (agent != null)
+            agent.speed = normalSpeed;
     }
 
     void OnDrawGizmosSelected()
     {
-
         Gizmos.DrawWireSphere(transform.position, chaseDistance);
-
-
         Gizmos.DrawWireSphere(transform.position, stopChaseDistance);
     }
 }

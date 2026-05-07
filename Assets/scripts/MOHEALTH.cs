@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MOHEALTH : MonoBehaviour
 {
@@ -17,6 +18,11 @@ public class MOHEALTH : MonoBehaviour
             healthsystem.heal(10);
         }
 
+        health = healthsystem.health; 
 
+        if (health <= 0)
+        {
+            SceneManager.LoadScene("winSceneName");
+        }
     }
 }
